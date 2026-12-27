@@ -1,0 +1,20 @@
+CHANGELOG.md
+  h_762bde9ac4abd2 1-6
+instrument.css
+  h_762bde9ac4abd2 97-99,511-514,572,603,609-611,613
+package.json
+  h_762bde9ac4abd2 3
+plugin.json
+  h_762bde9ac4abd2 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "34c20dd0e4864609415b9c0ce2e0d470c50992ba",
+  "prompts": {},
+  "humans": {
+    "h_762bde9ac4abd2": {
+      "author": "sviataslau <610607+sviataslau@users.noreply.github.com>"
+    }
+  }
+}
