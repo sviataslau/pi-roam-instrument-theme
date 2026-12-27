@@ -11,6 +11,10 @@ It is one stylesheet, `instrument.css`, loaded on every page:
 - **Shapes**: tabs are pills on the darker chrome (the one in use is orange), a pane is a sheet with rounded top
   corners, the rail's row in use is white.
 
+- **Your avatar**: a picture beside your own messages. Choose one in your settings (your name in the title bar,
+  Preferences, Instrument theme). It is cut to a 128 px square and kept as your preference, so it follows you to
+  every device; only you see it. The theme ships none.
+
 Turn it off on the Plugins page to get Pi Roam's own look back.
 
 ## Change it

@@ -566,8 +566,33 @@
 
 :root [data-composer-field] [data-message] {
 	font-family: var(--primitive-font-family-mono);
+	font-size: 0.875rem;
 }
 
 :root [data-composer-send] {
 	color: var(--instrument-accent);
+}
+
+/* ---------- The person's avatar ---------- */
+
+/* The reader's own messages get their avatar (avatar.tsx hands it over as `--instrument-avatar`) in a column of its
+ * own after the bubble, at the bubble's top. Elanor lays a message out as a grid: nothing, the actions, the bubble. */
+:root[data-instrument-avatar] [data-transcript-user="own"] {
+	grid-template-areas:
+		". actions bubble avatar"
+		"footer footer footer footer";
+	grid-template-columns: minmax(0, 1fr) auto fit-content(85%) auto;
+}
+
+:root[data-instrument-avatar] [data-transcript-user="own"]::after {
+	align-self: start;
+	background: var(--instrument-avatar) center / cover no-repeat var(--instrument-raised);
+	block-size: 28px;
+	border: 1px solid var(--instrument-border);
+	border-radius: 50%;
+	box-sizing: border-box;
+	content: "";
+	grid-area: avatar;
+	inline-size: 28px;
+	margin-inline-start: 8px;
 }

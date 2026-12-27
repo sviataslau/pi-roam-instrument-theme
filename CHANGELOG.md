@@ -1,3 +1,13 @@
+## [0.2.0]
+
+### Added
+
+- Your avatar beside your own messages: choose a picture under Settings, Preferences, Instrument theme.
+
+### Changed
+
+- The composer's text is a size smaller (14 px), as an agent's answers.
+
 ## [0.1.1]
 
 ### Changed

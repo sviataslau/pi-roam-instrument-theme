@@ -1,0 +1,13 @@
+/* The avatar's row in the person's settings (avatar.tsx). */
+.preview {
+	block-size: 32px;
+	border-radius: 50%;
+	flex: none;
+	inline-size: 32px;
+	object-fit: cover;
+}
+
+/* The file input is pressed through the row's button. */
+.file {
+	display: none;
+}

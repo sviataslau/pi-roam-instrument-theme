@@ -1,1 +1,3 @@
 node_modules/
+# A picture of your own to choose as your avatar; never part of the theme.
+*.local.*
