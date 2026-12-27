@@ -1,3 +1,9 @@
+## [0.2.1]
+
+### Changed
+
+- Your own messages are in JetBrains Mono, as an agent's answers.
+
 ## [0.2.0]
 
 ### Added
