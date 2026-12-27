@@ -505,6 +505,10 @@
 :root [class*="_answer_markdown_markdown"] {
 	--semantic-typography-prose-primary-font-family: var(--primitive-font-family-mono);
 	--semantic-typography-prose-secondary-font-family: var(--primitive-font-family-mono);
+	/* A size smaller than the interface's, as a terminal's text: 14 px for 16, 13 px for 14. A person's own messages keep
+	 * theirs. */
+	--semantic-typography-prose-primary-font-size: 0.875rem;
+	--semantic-typography-prose-secondary-font-size: 0.8125rem;
 }
 
 /* ---------- Shapes: the window ---------- */
