@@ -1,0 +1,25 @@
+Instrument theme for Pi Roam
+Copyright 2026 the Instrument theme for Pi Roam authors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This plugin is derived from Instrument, a layout for Herdr:
+https://github.com/jordan-sussman/herdr-instrument (commit d280550110d431e2857078d26b468fc80ebf2da9)
+
+  Instrument
+  Copyright 2026 jordan-sussman
+  Licensed under the Apache License, Version 2.0.
+
+Changes made for this plugin: the colours of Instrument's themes (themes/instrument-light.json,
+themes/instrument-dark.json) were mapped onto Pi Roam's design tokens in instrument.css, and its tab, pane, rail and
+indicator shapes were rebuilt as CSS and a React component for Pi Roam's pages. No file of Instrument is included.
+
+Instrument's own notice says of its sources:
+
+  The mods instrument-changes, instrument-files, instrument-help, instrument-pane, instrument-side and instrument-tabs
+  are changed copies of Herdr's built-in mods changes, files, help, sheet-pane, sheet-side and sheet-tabs (version
+  0.1.19), which Herdr ships under the Apache License, Version 2.0. They were changed for this layout.
+  Herdr: https://herdr.dev
+
+The fonts in fonts/ are under the SIL Open Font License 1.1: IBM Plex (fonts/LICENSE-IBMPlex.txt) and JetBrains Mono
+(fonts/LICENSE-JetBrainsMono.txt).

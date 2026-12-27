@@ -19,8 +19,11 @@ Edit `instrument.css`, then Apply on the Plugins page. The palette is the `--ins
 shape rules match Pi Roam's own class names by their ends (`[class*="_tab_bar_band"]`); after an update of Pi Roam one
 that no longer matches only falls back to the built-in look.
 
-## Credit
+## Credit and licence
 
 The look comes from [Instrument](https://github.com/jordan-sussman/herdr-instrument), a Teenage Engineering inspired
-layout for Herdr by Jordan Sussman, published under the Apache-2.0 licence. This plugin maps its palette and shapes
-onto Pi Roam; it shares no code with it.
+layout for Herdr by Jordan Sussman, published under the Apache-2.0 licence. This plugin is derived from it: its
+colours are Instrument's themes mapped onto Pi Roam's design tokens, and its shapes follow Instrument's layout.
+
+The plugin is under the Apache-2.0 licence too (`LICENSE`); `NOTICE` carries Instrument's notice and says what was
+changed. The fonts keep their own licence, the SIL Open Font License, in `fonts/`.
