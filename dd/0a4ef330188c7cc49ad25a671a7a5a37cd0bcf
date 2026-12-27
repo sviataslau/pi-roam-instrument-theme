@@ -1,0 +1,36 @@
+CHANGELOG.md
+  h_762bde9ac4abd2 1-7
+NOTICE
+  h_762bde9ac4abd2 15-16
+README.md
+  h_762bde9ac4abd2 14-15
+assets.d.ts
+  h_762bde9ac4abd2 1-5
+indicator.tsx
+  h_762bde9ac4abd2 3,7-8,10-11,37-40,48-52
+messages.ts
+  h_762bde9ac4abd2 13-14,24-25
+package.json
+  h_762bde9ac4abd2 3
+plugin.json
+  h_762bde9ac4abd2 4
+preferences.ts
+  h_762bde9ac4abd2 3,19-25
+server.ts
+  h_762bde9ac4abd2 5,8
+sounds.tsx
+  h_762bde9ac4abd2 1-48
+web.tsx
+  h_762bde9ac4abd2 2,11,14,28-34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "dd0a4ef330188c7cc49ad25a671a7a5a37cd0bcf",
+  "prompts": {},
+  "humans": {
+    "h_762bde9ac4abd2": {
+      "author": "sviataslau <610607+sviataslau@users.noreply.github.com>"
+    }
+  }
+}
