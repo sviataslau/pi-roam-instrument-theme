@@ -1,0 +1,128 @@
+/* Herdr's indicator (indicator.tsx): a 28 px dial in the accent and a grille of 4 px holes, 3 px apart, seven rows. */
+.indicator {
+	align-items: center;
+	block-size: 48px;
+	display: flex;
+	flex: none;
+	gap: 16px;
+	/* First in the rail's head, above New. */
+	order: -1;
+	margin-block: 12px 8px;
+	padding-inline: 16px;
+}
+
+.dial {
+	align-items: center;
+	background: var(--instrument-accent);
+	block-size: 28px;
+	border-radius: 50%;
+	display: flex;
+	flex: none;
+	inline-size: 28px;
+	justify-content: center;
+}
+
+/* At rest: a 10 px dot in the accent's ink. */
+.dot {
+	background: var(--instrument-accent-ink);
+	block-size: 10px;
+	border-radius: 50%;
+	inline-size: 10px;
+}
+
+/* An unread answer: Herdr's "done" blue. */
+[data-instrument-indicator="unread"] .dot {
+	background: var(--instrument-done);
+}
+
+/* Working: the dot, smaller, orbits the dial's centre (Herdr's orbit.svg: a 6 px dot at the top of a 22 px turn). */
+[data-instrument-indicator="working"] .dot {
+	animation: orbit 1400ms linear infinite;
+	block-size: 6px;
+	inline-size: 6px;
+}
+
+/* Failed: the dot beats between 6 and 14 px. */
+[data-instrument-indicator="failed"] .dot {
+	animation: beat 800ms ease-in-out infinite alternate;
+}
+
+@keyframes orbit {
+	from {
+		transform: rotate(0deg) translateY(-7px);
+	}
+
+	to {
+		transform: rotate(360deg) translateY(-7px);
+	}
+}
+
+@keyframes beat {
+	from {
+		transform: scale(0.6);
+	}
+
+	to {
+		transform: scale(1.4);
+	}
+}
+
+/* The grille: holes of 4 px in cells of 7 px, only whole ones (`space` spreads them over the width); the glow is a
+ * second grille over it, hole on hole. */
+.grille,
+.glow {
+	--hole: var(--instrument-border);
+
+	background-image: radial-gradient(circle at center, var(--hole) 2px, transparent 2.5px);
+	background-position: center;
+	background-repeat: space repeat;
+	background-size: 7px 7px;
+}
+
+.grille {
+	block-size: 49px;
+	flex: 1;
+	min-inline-size: 0;
+	position: relative;
+}
+
+.glow {
+	animation: glow 2400ms ease-in-out both;
+	inset: 0;
+	opacity: 0;
+	position: absolute;
+}
+
+.glow[data-glow="done"] {
+	--hole: var(--instrument-working);
+}
+
+.glow[data-glow="failed"] {
+	--hole: var(--instrument-red);
+}
+
+/* Three soft pulses. */
+@keyframes glow {
+	0%,
+	33.3%,
+	66.6%,
+	100% {
+		opacity: 0;
+	}
+
+	16.6%,
+	50%,
+	83.3% {
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	[data-instrument-indicator] .dot {
+		animation: none;
+	}
+
+	.glow {
+		animation-duration: 1ms;
+	}
+}

@@ -1,0 +1,569 @@
+/* Herdr's Instrument layout on Pi Roam: its palette (themes/instrument-light.json, instrument-dark.json) mapped onto
+ * Elanor's semantic tokens, its type (IBM Plex Sans for the interface, IBM Plex Mono for labels, JetBrains Mono for
+ * what an agent writes) and a few of its shapes (pill tabs on the chrome, the pane as a sheet, white selected rows).
+ *
+ * Unlayered and loaded after the brand's tokens, so it wins over them. Pi Roam's own classes are CSS modules
+ * (`chord_<hash>_<file>_<class>`), so the shapes match them by the stable end of the name: `[class*="_tab_bar_band"]`.
+ * A rule that stops matching after an update of Pi Roam only falls back to the built-in look. Plugins' stylesheets load
+ * in the order of their sources' names, not after the built-in ones, so each of these starts with `:root` to outweigh
+ * the rule it replaces. */
+
+/* ---------- Type ---------- */
+
+@font-face {
+	font-family: "IBM Plex Sans";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("./fonts/IBMPlexSans-Regular.ttf") format("truetype");
+}
+
+@font-face {
+	font-family: "IBM Plex Sans";
+	font-style: italic;
+	font-weight: 400;
+	font-display: swap;
+	src: url("./fonts/IBMPlexSans-Italic.ttf") format("truetype");
+}
+
+@font-face {
+	font-family: "IBM Plex Sans";
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+	src: url("./fonts/IBMPlexSans-Medium.ttf") format("truetype");
+}
+
+@font-face {
+	font-family: "IBM Plex Sans";
+	font-style: normal;
+	font-weight: 600 700;
+	font-display: swap;
+	src: url("./fonts/IBMPlexSans-SemiBold.ttf") format("truetype");
+}
+
+@font-face {
+	font-family: "IBM Plex Mono";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("./fonts/IBMPlexMono-Regular.ttf") format("truetype");
+}
+
+@font-face {
+	font-family: "IBM Plex Mono";
+	font-style: normal;
+	font-weight: 500 700;
+	font-display: swap;
+	src: url("./fonts/IBMPlexMono-Medium.ttf") format("truetype");
+}
+
+@font-face {
+	font-family: "JetBrains Mono";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("./fonts/JetBrainsMono-Regular.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "JetBrains Mono";
+	font-style: italic;
+	font-weight: 400;
+	font-display: swap;
+	src: url("./fonts/JetBrainsMono-Italic.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "JetBrains Mono";
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+	src: url("./fonts/JetBrainsMono-Medium.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "JetBrains Mono";
+	font-style: normal;
+	font-weight: 600 800;
+	font-display: swap;
+	src: url("./fonts/JetBrainsMono-Bold.woff2") format("woff2");
+}
+
+/* ---------- The palette ---------- */
+
+/* Light: Herdr's instrument-light. */
+:root {
+	--instrument-chrome: #d9d7d1;
+	--instrument-surface: #eeece7;
+	--instrument-raised: #ffffff;
+	--instrument-hover: #e4e2dc;
+	--instrument-press: #dbd8d1;
+	--instrument-border: #cfccc4;
+	--instrument-input: #8e8775;
+	--instrument-foreground: #141414;
+	--instrument-muted: #4f4c45;
+	--instrument-dim: #615e54;
+	--instrument-accent: #ff5a14;
+	--instrument-accent-hover: #f24f0b;
+	--instrument-accent-press: #dc4406;
+	--instrument-accent-ink: #141414;
+	--instrument-solid: #141414;
+	--instrument-solid-hover: #2a2926;
+	--instrument-solid-press: #3a3834;
+	--instrument-solid-ink: #f5f4ef;
+	--instrument-selection: #ffd9c4;
+	--instrument-red: #c4390a;
+	--instrument-green: #117b3e;
+	--instrument-yellow: #936100;
+	--instrument-blue: #2758ff;
+	--instrument-violet: #8649d5;
+	--instrument-teal: #0d786f;
+	--instrument-fill-red: #ff5c40;
+	--instrument-fill-green: #3fbf75;
+	--instrument-fill-yellow: #f2b300;
+	--instrument-working: #1c9a51;
+	--instrument-done: #2c5cff;
+}
+
+/* Dark: Herdr's instrument-dark, for a person's Dark theme and for System on a dark device. */
+:root[data-color-scheme="dark"] {
+	--instrument-chrome: #0f0f0e;
+	--instrument-surface: #1a1917;
+	--instrument-raised: #262420;
+	--instrument-hover: #22211e;
+	--instrument-press: #2b2925;
+	--instrument-border: #2e2c28;
+	--instrument-input: #69655b;
+	--instrument-foreground: #f0eee8;
+	--instrument-muted: #b3afa6;
+	--instrument-dim: #8e8a83;
+	--instrument-solid: #f0eee8;
+	--instrument-solid-hover: #dddbd4;
+	--instrument-solid-press: #c9c6bf;
+	--instrument-solid-ink: #141414;
+	--instrument-selection: #5c2a14;
+	--instrument-red: #ff7a4d;
+	--instrument-green: #3fd17f;
+	--instrument-yellow: #f2b300;
+	--instrument-blue: #7a9cff;
+	--instrument-violet: #d79bff;
+	--instrument-teal: #4fd6cb;
+	--instrument-working: #26c066;
+	--instrument-done: #4d7bff;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-color-scheme]) {
+		--instrument-chrome: #0f0f0e;
+		--instrument-surface: #1a1917;
+		--instrument-raised: #262420;
+		--instrument-hover: #22211e;
+		--instrument-press: #2b2925;
+		--instrument-border: #2e2c28;
+		--instrument-input: #69655b;
+		--instrument-foreground: #f0eee8;
+		--instrument-muted: #b3afa6;
+		--instrument-dim: #8e8a83;
+		--instrument-solid: #f0eee8;
+		--instrument-solid-hover: #dddbd4;
+		--instrument-solid-press: #c9c6bf;
+		--instrument-solid-ink: #141414;
+		--instrument-selection: #5c2a14;
+		--instrument-red: #ff7a4d;
+		--instrument-green: #3fd17f;
+		--instrument-yellow: #f2b300;
+		--instrument-blue: #7a9cff;
+		--instrument-violet: #d79bff;
+		--instrument-teal: #4fd6cb;
+		--instrument-working: #26c066;
+		--instrument-done: #4d7bff;
+	}
+}
+
+/* ---------- The palette onto Elanor's tokens ---------- */
+
+/* The three selectors match the brand's own (its light root, a chosen scheme, the device's dark), so these win in every
+ * scheme by coming later. */
+:root,
+:root[data-color-scheme],
+:root:not([data-color-scheme]) {
+	--primitive-font-family-sans-serif: "IBM Plex Sans", "Helvetica Neue", "Arial", sans-serif;
+	--primitive-font-family-mono:
+		"JetBrains Mono", "IBM Plex Mono", "SFMono-Regular", ui-monospace, "Menlo", "Monaco", "Consolas", monospace;
+	--semantic-font-family-ui: var(--primitive-font-family-sans-serif);
+
+	/* Surfaces */
+	--semantic-color-background-canvas: var(--instrument-surface);
+	--semantic-color-background-surface: var(--instrument-chrome);
+	--semantic-color-background-skeleton: var(--instrument-press);
+	--semantic-color-background-activity: color-mix(in oklab, var(--instrument-foreground) 5%, transparent);
+
+	/* Ghost fills: the neutral ones are a row's hover and press, the default ones a faint accent. */
+	--semantic-color-background-fill-ghost-neutral-hover: color-mix(in oklab, var(--instrument-foreground) 6%, transparent);
+	--semantic-color-background-fill-ghost-neutral-active: color-mix(
+		in oklab,
+		var(--instrument-foreground) 11%,
+		transparent
+	);
+	--semantic-color-background-fill-ghost-hover: color-mix(in oklab, var(--instrument-accent) 10%, transparent);
+	--semantic-color-background-fill-ghost-active: color-mix(in oklab, var(--instrument-accent) 18%, transparent);
+	--semantic-color-background-fill-ghost-information-hover: color-mix(in oklab, var(--instrument-blue) 9%, transparent);
+	--semantic-color-background-fill-ghost-information-active: color-mix(
+		in oklab,
+		var(--instrument-blue) 16%,
+		transparent
+	);
+	--semantic-color-background-fill-ghost-negative-hover: color-mix(in oklab, var(--instrument-red) 9%, transparent);
+	--semantic-color-background-fill-ghost-negative-active: color-mix(in oklab, var(--instrument-red) 16%, transparent);
+	--semantic-color-background-fill-ghost-positive-hover: color-mix(in oklab, var(--instrument-green) 9%, transparent);
+	--semantic-color-background-fill-ghost-positive-active: color-mix(in oklab, var(--instrument-green) 16%, transparent);
+	--semantic-color-background-fill-ghost-warning-hover: color-mix(in oklab, var(--instrument-yellow) 9%, transparent);
+	--semantic-color-background-fill-ghost-warning-active: color-mix(in oklab, var(--instrument-yellow) 16%, transparent);
+
+	/* Primary and selected: the accent, with dark ink on it as on Herdr's tab in use. */
+	--semantic-color-background-fill-primary: var(--instrument-accent);
+	--semantic-color-background-fill-primary-hover: var(--instrument-accent-hover);
+	--semantic-color-background-fill-primary-active: var(--instrument-accent-press);
+	--semantic-color-background-fill-primary-information: var(--instrument-accent);
+	--semantic-color-background-fill-primary-information-hover: var(--instrument-accent-hover);
+	--semantic-color-background-fill-primary-information-active: var(--instrument-accent-press);
+	--semantic-color-background-fill-selected: var(--instrument-accent);
+	--semantic-color-background-fill-selected-hover: var(--instrument-accent-hover);
+	--semantic-color-background-fill-selected-active: var(--instrument-accent-press);
+	--semantic-color-text-on-primary-fill: var(--instrument-accent-ink);
+	--semantic-color-icon-on-selected-fill: var(--instrument-accent-ink);
+
+	/* Neutral and inverse: Herdr's solid. */
+	--semantic-color-background-fill-primary-neutral: var(--instrument-solid);
+	--semantic-color-background-fill-primary-neutral-hover: var(--instrument-solid-hover);
+	--semantic-color-background-fill-primary-neutral-active: var(--instrument-solid-press);
+	--semantic-color-background-fill-inverse: var(--instrument-solid);
+	--semantic-color-background-fill-inverse-hover: var(--instrument-solid-hover);
+	--semantic-color-background-fill-inverse-active: var(--instrument-solid-press);
+	--semantic-color-text-on-inverse-fill: var(--instrument-solid-ink);
+
+	/* The status fills are bright in both schemes, so the dark ink of a primary fill reads on them. */
+	--semantic-color-background-fill-primary-negative: var(--instrument-fill-red);
+	--semantic-color-background-fill-primary-negative-hover: color-mix(
+		in oklab,
+		var(--instrument-fill-red) 88%,
+		var(--instrument-foreground)
+	);
+	--semantic-color-background-fill-primary-negative-active: color-mix(
+		in oklab,
+		var(--instrument-fill-red) 76%,
+		var(--instrument-foreground)
+	);
+	--semantic-color-background-fill-primary-positive: var(--instrument-fill-green);
+	--semantic-color-background-fill-primary-positive-hover: color-mix(
+		in oklab,
+		var(--instrument-fill-green) 88%,
+		var(--instrument-foreground)
+	);
+	--semantic-color-background-fill-primary-positive-active: color-mix(
+		in oklab,
+		var(--instrument-fill-green) 76%,
+		var(--instrument-foreground)
+	);
+	--semantic-color-background-fill-primary-warning: var(--instrument-fill-yellow);
+	--semantic-color-background-fill-primary-warning-hover: color-mix(
+		in oklab,
+		var(--instrument-fill-yellow) 88%,
+		var(--instrument-foreground)
+	);
+	--semantic-color-background-fill-primary-warning-active: color-mix(
+		in oklab,
+		var(--instrument-fill-yellow) 76%,
+		var(--instrument-foreground)
+	);
+
+	/* Secondary fills: the paper a step darker, the status ones tinted paper. */
+	--semantic-color-background-fill-secondary: var(--instrument-hover);
+	--semantic-color-background-fill-secondary-hover: var(--instrument-press);
+	--semantic-color-background-fill-secondary-active: var(--instrument-border);
+	--semantic-color-background-fill-secondary-information: color-mix(
+		in oklab,
+		var(--instrument-blue) 12%,
+		var(--instrument-surface)
+	);
+	--semantic-color-background-fill-secondary-information-hover: color-mix(
+		in oklab,
+		var(--instrument-blue) 18%,
+		var(--instrument-surface)
+	);
+	--semantic-color-background-fill-secondary-information-active: color-mix(
+		in oklab,
+		var(--instrument-blue) 24%,
+		var(--instrument-surface)
+	);
+	--semantic-color-background-fill-secondary-negative: color-mix(
+		in oklab,
+		var(--instrument-red) 12%,
+		var(--instrument-surface)
+	);
+	--semantic-color-background-fill-secondary-negative-hover: color-mix(
+		in oklab,
+		var(--instrument-red) 18%,
+		var(--instrument-surface)
+	);
+	--semantic-color-background-fill-secondary-negative-active: color-mix(
+		in oklab,
+		var(--instrument-red) 24%,
+		var(--instrument-surface)
+	);
+	--semantic-color-background-fill-secondary-positive: color-mix(
+		in oklab,
+		var(--instrument-green) 12%,
+		var(--instrument-surface)
+	);
+	--semantic-color-background-fill-secondary-positive-hover: color-mix(
+		in oklab,
+		var(--instrument-green) 18%,
+		var(--instrument-surface)
+	);
+	--semantic-color-background-fill-secondary-positive-active: color-mix(
+		in oklab,
+		var(--instrument-green) 24%,
+		var(--instrument-surface)
+	);
+	--semantic-color-background-fill-secondary-warning: color-mix(
+		in oklab,
+		var(--instrument-yellow) 14%,
+		var(--instrument-surface)
+	);
+	--semantic-color-background-fill-secondary-warning-hover: color-mix(
+		in oklab,
+		var(--instrument-yellow) 20%,
+		var(--instrument-surface)
+	);
+	--semantic-color-background-fill-secondary-warning-active: color-mix(
+		in oklab,
+		var(--instrument-yellow) 26%,
+		var(--instrument-surface)
+	);
+
+	/* A switch left off, and its knob. */
+	--semantic-color-background-switch: var(--instrument-input);
+	--semantic-color-background-switch-knob: var(--instrument-raised);
+
+	/* Lines and focus */
+	--semantic-color-border-primary: var(--instrument-input);
+	--semantic-color-border-secondary: var(--instrument-border);
+	--semantic-color-border-edge: color-mix(in oklab, var(--instrument-foreground) 12%, transparent);
+	--semantic-color-border-information: var(--instrument-blue);
+	--semantic-color-border-negative: var(--instrument-red);
+	--semantic-color-border-positive: var(--instrument-green);
+	--semantic-color-border-warning: var(--instrument-yellow);
+	--semantic-color-focus-ring: var(--instrument-accent);
+	--semantic-color-focus-halo: color-mix(in oklab, var(--instrument-accent) 35%, transparent);
+	--semantic-color-focus-ring-negative: var(--instrument-red);
+	--semantic-color-focus-ring-positive: var(--instrument-green);
+	--semantic-color-focus-ring-warning: var(--instrument-yellow);
+
+	/* Text (the icons follow it) */
+	--semantic-color-text-primary: var(--instrument-foreground);
+	--semantic-color-text-secondary: var(--instrument-muted);
+	--semantic-color-text-link: var(--instrument-blue);
+	--semantic-color-text-information: var(--instrument-done);
+	--semantic-color-text-negative: var(--instrument-red);
+	--semantic-color-text-positive: var(--instrument-green);
+	--semantic-color-text-warning: var(--instrument-yellow);
+	--semantic-color-text-on-secondary-fill: var(--instrument-muted);
+	--semantic-color-text-on-secondary-fill-information: var(--instrument-blue);
+	--semantic-color-text-on-secondary-fill-negative: var(--instrument-red);
+	--semantic-color-text-on-secondary-fill-positive: var(--instrument-green);
+	--semantic-color-text-on-secondary-fill-warning: var(--instrument-yellow);
+
+	/* Code: Herdr's terminal colours. */
+	--semantic-color-text-code: var(--instrument-foreground);
+	--semantic-color-text-code-comment: var(--instrument-dim);
+	--semantic-color-text-code-punctuation: var(--instrument-muted);
+	--semantic-color-text-code-keyword: var(--instrument-violet);
+	--semantic-color-text-code-function: var(--instrument-blue);
+	--semantic-color-text-code-string: var(--instrument-green);
+	--semantic-color-text-code-number: var(--instrument-red);
+	--semantic-color-text-code-type: var(--instrument-teal);
+	--semantic-color-text-code-variable: var(--instrument-yellow);
+
+	/* Who wrote a message */
+	--semantic-color-text-message-sender-1: var(--instrument-blue);
+	--semantic-color-text-message-sender-2: var(--instrument-red);
+	--semantic-color-text-message-sender-3: var(--instrument-green);
+	--semantic-color-text-message-sender-4: var(--instrument-violet);
+	--semantic-color-text-message-sender-5: var(--instrument-teal);
+	--semantic-color-text-message-sender-6: var(--instrument-yellow);
+}
+
+::selection {
+	background: var(--instrument-selection);
+	color: var(--instrument-foreground);
+}
+
+/* ---------- Shapes: the tabs ---------- */
+
+/* The band of tabs lies on the chrome with no hairline at its foot. */
+:root [class*="_tab_bar_band"] {
+	background: var(--instrument-chrome);
+}
+
+:root [class*="_tab_bar_band"]::after {
+	border-block-end-color: transparent;
+}
+
+/* A tab is a pill: its `::before` (the built-in look's hairlines) becomes the pill, under the tab's words. The band
+ * is a stacking context of its own, so `z-index: -1` keeps the pill over the band's fill. */
+:root [class*="_tab_bar_tab "],
+:root [class$="_tab_bar_tab"] {
+	background: transparent;
+	color: var(--instrument-foreground);
+}
+
+:root [class*="_tab_bar_tab "]::before,
+:root [class$="_tab_bar_tab"]::before {
+	background: var(--instrument-surface);
+	border: 1px solid var(--instrument-border);
+	border-radius: 999px;
+	inset: 4px 3px;
+	transition: background var(--semantic-transition-feedback);
+	z-index: -1;
+}
+
+@media (hover: hover) {
+	:root [class*="_tab_bar_tab "]:hover:not([data-active])::before,
+	:root [class$="_tab_bar_tab"]:hover:not([data-active])::before {
+		background: var(--instrument-hover);
+	}
+}
+
+/* The tab in use: white in a group the keys don't go to, the accent with dark ink where they do. */
+:root [class*="_tab_bar_tab "][data-active],
+:root [class$="_tab_bar_tab"][data-active] {
+	background: transparent;
+}
+
+:root [class*="_tab_bar_tab "][data-active]::before,
+:root [class$="_tab_bar_tab"][data-active]::before {
+	background: var(--instrument-raised);
+}
+
+:root [class*="_tab_bar_band"][data-focused] [class*="_tab_bar_tab "][data-active],
+:root [class*="_tab_bar_band"][data-focused] [class$="_tab_bar_tab"][data-active],
+:root [class*="_tab_bar_band"][data-focused] [class*="_tab_bar_tab"][data-active] [class*="_tab_bar_icon"] {
+	color: var(--instrument-accent-ink);
+}
+
+:root [class*="_tab_bar_band"][data-focused] [class*="_tab_bar_tab "][data-active]::before,
+:root [class*="_tab_bar_band"][data-focused] [class$="_tab_bar_tab"][data-active]::before {
+	background: var(--instrument-accent);
+	border-color: var(--instrument-accent);
+}
+
+/* The dot of a tab new to the person: Herdr's "done" blue. */
+:root [class*="_tab_bar_unseen"] {
+	background: var(--instrument-done);
+}
+
+/* ---------- Shapes: the pane as a sheet ---------- */
+
+/* A group's pane is a sheet of paper on the chrome, its top corners rounded under the tabs. */
+:root [class*="_pane_splits_group"] {
+	background: var(--instrument-chrome);
+}
+
+:root [class*="_pane_splits_body"] {
+	background: var(--instrument-surface);
+	border-start-end-radius: 11px;
+	border-start-start-radius: 11px;
+}
+
+/* ---------- Shapes: the rail ---------- */
+
+/* A row in use is white, as Herdr's selected space; rows are a little rounder. */
+:root [class*="_rail_line"] {
+	border-radius: 7px;
+}
+
+:root [class*="_rail_line"]:has([data-active]),
+:root [class*="_rail_inboxRow"][aria-current="page"] {
+	background: var(--instrument-raised);
+}
+
+/* A section's title: small capitals in IBM Plex Mono, as "SPACES" and "AGENTS". */
+:root [class*="_rail_sectionTitle"],
+:root [class*="_rail_groupLabel"] {
+	font-family: "IBM Plex Mono", var(--primitive-font-family-mono);
+	font-size: 11px;
+	font-weight: 500;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+/* ---------- Shapes: the transcript ---------- */
+
+/* What an agent writes reads as in Herdr's terminal: JetBrains Mono. The built-in sets these two to the UI family. */
+:root [class*="_answer_markdown_markdown"] {
+	--semantic-typography-prose-primary-font-family: var(--primitive-font-family-mono);
+	--semantic-typography-prose-secondary-font-family: var(--primitive-font-family-mono);
+}
+
+/* ---------- Shapes: the window ---------- */
+
+/* The window's top bar lies on the chrome and runs into the band of tabs, with no hairline under it. The bar an app
+ * shares (`data-top-bar="row"`) draws nothing of its own, so it is left alone. */
+:root [class*="_frame_frame"] > header:not([data-top-bar="row"]) {
+	background: var(--instrument-chrome);
+	border-block-end-color: transparent;
+}
+
+/* On a desktop the rail and the main area are two sheets on the chrome, a strip of chrome between them in the
+ * splitter's place (it still drags), instead of a hairline. */
+:root [data-coding-app="desktop"] {
+	background: var(--instrument-chrome);
+}
+
+:root [data-coding-app="desktop"] > main {
+	background: var(--instrument-surface);
+}
+
+:root [data-coding-app="desktop"] [data-coding-sidebar]:not([data-collapsed]) {
+	background: var(--instrument-surface);
+	border-inline-end-width: 0;
+}
+
+:root:not(:has(header[data-top-bar="row"])) [data-coding-app="desktop"] [data-coding-sidebar]:not([data-collapsed]) {
+	border-start-end-radius: 11px;
+}
+
+:root [data-coding-app="desktop"] [data-coding-sidebar]:not([data-collapsed]) + [data-coding-splitter] {
+	background: var(--instrument-chrome);
+	inline-size: 6px;
+	margin-inline-start: 0;
+}
+
+:root [data-coding-app="desktop"] [data-coding-sidebar]:not([data-collapsed]) + [data-coding-splitter]:hover {
+	background: var(--instrument-border);
+}
+
+:root [data-coding-app="desktop"] [data-coding-sidebar]:not([data-collapsed]) + [data-coding-splitter]:focus-visible {
+	background: var(--instrument-accent);
+}
+
+/* ---------- Shapes: the composer ---------- */
+
+/* The field is a white card on the paper, typed in the terminal's face; Send takes the accent. */
+:root [data-composer-field],
+:root [data-composer-field]:hover:not([data-disabled]),
+:root [data-composer-field][data-pressed]:not([data-disabled]) {
+	background: var(--instrument-raised);
+	border-color: var(--instrument-border);
+	border-radius: 11px;
+}
+
+:root [data-composer-field] [data-message] {
+	font-family: var(--primitive-font-family-mono);
+}
+
+:root [data-composer-send] {
+	color: var(--instrument-accent);
+}
