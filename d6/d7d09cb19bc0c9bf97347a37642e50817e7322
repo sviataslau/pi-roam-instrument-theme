@@ -1,0 +1,14 @@
+NOTICE
+  h_762bde9ac4abd2 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d6d7d09cb19bc0c9bf97347a37642e50817e7322",
+  "prompts": {},
+  "humans": {
+    "h_762bde9ac4abd2": {
+      "author": "sviataslau <610607+sviataslau@users.noreply.github.com>"
+    }
+  }
+}
