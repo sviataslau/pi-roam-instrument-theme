@@ -94,6 +94,9 @@
 
 /* Light: Herdr's instrument-light. */
 :root {
+	/* The size of a conversation's text: an agent's answers, the reader's own messages and the composer, kept alike. */
+	--instrument-chat-size: 0.875rem;
+	--instrument-chat-size-small: 0.8125rem;
 	--instrument-chrome: #d9d7d1;
 	--instrument-surface: #eeece7;
 	--instrument-raised: #ffffff;
@@ -505,10 +508,10 @@
 :root [class*="_answer_markdown_markdown"] {
 	--semantic-typography-prose-primary-font-family: var(--primitive-font-family-mono);
 	--semantic-typography-prose-secondary-font-family: var(--primitive-font-family-mono);
-	/* A size smaller than the interface's, as a terminal's text: 14 px for 16, 13 px for 14. A person's own messages keep
-	 * theirs. */
-	--semantic-typography-prose-primary-font-size: 0.875rem;
-	--semantic-typography-prose-secondary-font-size: 0.8125rem;
+	/* A size smaller than the interface's, as a terminal's text: 14 px for 16, 13 px for 14
+	 * (`--instrument-chat-size`). */
+	--semantic-typography-prose-primary-font-size: var(--instrument-chat-size);
+	--semantic-typography-prose-secondary-font-size: var(--instrument-chat-size-small);
 }
 
 /* ---------- Shapes: the window ---------- */
@@ -566,7 +569,7 @@
 
 :root [data-composer-field] [data-message] {
 	font-family: var(--primitive-font-family-mono);
-	font-size: 0.875rem;
+	font-size: var(--instrument-chat-size);
 }
 
 :root [data-composer-send] {
@@ -597,11 +600,15 @@
 	margin-inline-start: 8px;
 }
 
-/* The reader's own messages are in the terminal's face too, at their own size. Elanor's bubble sets its font and the
+/* The reader's own messages are in the terminal's face too, at the answers' size. Elanor's bubble sets its font and the
  * two families its Markdown reads. */
 :root [data-transcript-user="own"] > [class*="_bubble"] {
 	--semantic-typography-prose-primary-font-family: var(--primitive-font-family-mono);
 	--semantic-typography-prose-secondary-font-family: var(--primitive-font-family-mono);
 
+	--semantic-typography-prose-primary-font-size: var(--instrument-chat-size);
+	--semantic-typography-prose-secondary-font-size: var(--instrument-chat-size-small);
+
 	font-family: var(--primitive-font-family-mono);
+	font-size: var(--instrument-chat-size);
 }

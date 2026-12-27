@@ -1,3 +1,9 @@
+## [0.2.2]
+
+### Changed
+
+- Your own messages are the size of an agent's answers (14 px); one variable, `--instrument-chat-size`, sets both and the composer.
+
 ## [0.2.1]
 
 ### Changed
