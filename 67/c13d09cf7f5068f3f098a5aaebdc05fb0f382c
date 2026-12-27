@@ -1,0 +1,36 @@
+.gitignore
+  h_762bde9ac4abd2 2-3
+CHANGELOG.md
+  h_762bde9ac4abd2 1-10
+README.md
+  h_762bde9ac4abd2 14-17
+avatar.module.css
+  h_762bde9ac4abd2 1-13
+avatar.tsx
+  h_762bde9ac4abd2 1-119
+instrument.css
+  h_762bde9ac4abd2 569,575-598
+messages.ts
+  h_762bde9ac4abd2 1-24
+package.json
+  h_762bde9ac4abd2 3
+plugin.json
+  h_762bde9ac4abd2 4
+preferences.ts
+  h_762bde9ac4abd2 1-18
+server.ts
+  h_762bde9ac4abd2 1-9
+web.tsx
+  h_762bde9ac4abd2 1-5,7,9,11,13,19-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "67c13d09cf7f5068f3f098a5aaebdc05fb0f382c",
+  "prompts": {},
+  "humans": {
+    "h_762bde9ac4abd2": {
+      "author": "sviataslau <610607+sviataslau@users.noreply.github.com>"
+    }
+  }
+}
