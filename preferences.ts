@@ -1,6 +1,6 @@
 // The theme's personal preferences.
 
-import { str } from "@earendil-works/pi-roam/v1";
+import { bool, str } from "@earendil-works/pi-roam/v1";
 import { instrumentPlugin } from "./plugin.ts";
 
 /** The most an avatar's data URL takes: a 128 px JPEG is a tenth of it. */
@@ -15,4 +15,11 @@ export const Avatar = instrumentPlugin.preference<string>("avatar", {
 	version: 1,
 	schema: str({ maxLength: AVATAR_MAX }),
 	default: "",
+});
+
+/** Whether the indicator sounds when work finishes or fails (Instrument's two sounds); on unless the person turns it off. */
+export const Sounds = instrumentPlugin.preference<boolean>("sounds", {
+	version: 1,
+	schema: bool(),
+	default: true,
 });

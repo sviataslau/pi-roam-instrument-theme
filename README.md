@@ -11,6 +11,8 @@ It is one stylesheet, `instrument.css`, loaded on every page:
 - **Shapes**: tabs are pills on the darker chrome (the one in use is orange), a pane is a sheet with rounded top
   corners, the rail's row in use is white.
 
+- **Sounds**: Instrument's own two, one when an agent finishes its work and one when a session fails, played by the
+  indicator atop the rail. A switch in your settings (Preferences, Instrument theme) turns them off.
 - **Your avatar**: a picture beside your own messages. Choose one in your settings (your name in the title bar,
   Preferences, Instrument theme). It is cut to a 128 px square and kept as your preference, so it follows you to
   every device; only you see it. The theme ships none.

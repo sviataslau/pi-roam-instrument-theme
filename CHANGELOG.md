@@ -1,3 +1,10 @@
+## [0.3.0]
+
+### Added
+
+- Instrument's sounds: one when an agent finishes its work, another when a session fails. Turn them off under
+  Settings, Preferences, Instrument theme.
+
 ## [0.2.2]
 
 ### Changed

@@ -12,7 +12,8 @@ https://github.com/jordan-sussman/herdr-instrument (commit d280550110d431e285707
 
 Changes made for this plugin: the colours of Instrument's themes (themes/instrument-light.json,
 themes/instrument-dark.json) were mapped onto Pi Roam's design tokens in instrument.css, and its tab, pane, rail and
-indicator shapes were rebuilt as CSS and a React component for Pi Roam's pages. No file of Instrument is included.
+indicator shapes were rebuilt as CSS and a React component for Pi Roam's pages. Two files of Instrument are included
+unchanged: its sounds, sounds/instrument-done.mp3 and sounds/instrument-blocked.mp3.
 
 Instrument's own notice says of its sources:
 

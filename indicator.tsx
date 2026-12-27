@@ -1,11 +1,14 @@
 // Herdr's indicator atop the rail: an orange dial and a grille of holes. The dial's dot orbits while any session's
 // agent works, beats while one failed, is blue while an answer is unread, else rests; the grille glows three times
-// when work finishes (green) or fails (red).
+// when work finishes (green) or fails (red), with Instrument's sound for each unless the person turned sounds off.
 //
 // What it reads is the rail's own status marks (`data-session-mark`, the sessions plugin's hook on every mark), looked
 // up twice a second: the sessions the rail lists are the ones counted, so a session under a closed fold is not.
-import { useEffect, useState } from "react";
+import { usePreference } from "@earendil-works/pi-roam/v1/web/preferences";
+import { useEffect, useRef, useState } from "react";
 import styles from "./indicator.module.css";
+import { Sounds } from "./preferences.ts";
+import { playSound } from "./sounds.tsx";
 
 /** The dial's state, in Herdr's priority. */
 type Dial = "failed" | "working" | "unread" | "idle";
@@ -31,6 +34,10 @@ function readDial(): Dial {
 export function Indicator() {
 	const [dial, setDial] = useState<Dial>("idle");
 	const [glow, setGlow] = useState<Glow | undefined>(undefined);
+	const [sounds] = usePreference(Sounds);
+	// Read by the timer below, which starts once.
+	const sounding = useRef(sounds);
+	sounding.current = sounds;
 	useEffect(() => {
 		let before: Dial | undefined;
 		let run = 0;
@@ -38,8 +45,11 @@ export function Indicator() {
 			const now = readDial();
 			if (now === before) return;
 			if (before !== undefined) {
-				if (now === "failed") setGlow({ why: "failed", run: ++run });
-				else if (before === "working") setGlow({ why: "done", run: ++run });
+				const why = now === "failed" ? "failed" : before === "working" ? "done" : undefined;
+				if (why !== undefined) {
+					setGlow({ why, run: ++run });
+					if (sounding.current) playSound(why);
+				}
 			}
 			before = now;
 			setDial(now);

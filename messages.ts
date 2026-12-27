@@ -10,6 +10,8 @@ export const messages = instrumentPlugin.messages({
 		choose: "Choose…",
 		change: "Change…",
 		remove: "Remove",
+		sounds: "Sounds",
+		soundsLine: "A sound when an agent finishes its work, and another when one fails.",
 		notPicture: "That file is not a picture this browser can read.",
 	},
 	de: {
@@ -19,6 +21,8 @@ export const messages = instrumentPlugin.messages({
 		choose: "Auswählen…",
 		change: "Ändern…",
 		remove: "Entfernen",
+		sounds: "Töne",
+		soundsLine: "Ein Ton, wenn ein Agent seine Arbeit beendet, und ein anderer, wenn einer scheitert.",
 		notPicture: "Diese Datei ist kein Bild, das dieser Browser lesen kann.",
 	},
 });
