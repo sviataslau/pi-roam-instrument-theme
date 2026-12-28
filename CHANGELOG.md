@@ -1,3 +1,9 @@
+## [0.4.0]
+
+### Added
+
+- A project's key on its row in the rail is drawn as Instrument's keycap, where the project hotkeys plugin puts one.
+
 ## [0.3.0]
 
 ### Added

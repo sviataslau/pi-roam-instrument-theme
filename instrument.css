@@ -612,3 +612,29 @@
 	font-family: var(--primitive-font-family-mono);
 	font-size: var(--instrument-chat-size);
 }
+
+/* ---------- Shapes: a project's key ---------- */
+
+/* The key that opens a project, on its row in the rail: Instrument's keycap, a white cap on a ring that is thicker
+ * under it, in IBM Plex Mono. The element is the project hotkeys plugin's (`data-project-hotkey`); without that
+ * plugin, or with no key assigned, there is none and nothing here applies. The ring is a shadow, not a border: uneven
+ * border widths make lumpy corners. */
+:root [data-project-hotkey] {
+	display: inline-flex;
+	box-sizing: border-box;
+	align-items: center;
+	justify-content: center;
+	min-inline-size: 22px;
+	block-size: 16px;
+	margin: 1px 2px 3px;
+	padding: 0 5px;
+	border: 0;
+	border-radius: 5px;
+	background: var(--instrument-raised);
+	box-shadow:
+		0 0 0 1px var(--instrument-border),
+		0 2px 0 1px var(--instrument-border);
+	color: var(--instrument-muted);
+	font: 500 10.5px / 1 "IBM Plex Mono", var(--primitive-font-family-mono);
+	letter-spacing: 0;
+}
