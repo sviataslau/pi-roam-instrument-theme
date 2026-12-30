@@ -2,6 +2,8 @@
 
 Makes Pi Roam look like Herdr's Instrument layout: warm paper surfaces, an orange accent, IBM Plex type and pill tabs.
 
+![Pi Roam in the Instrument theme: the rail with the indicator, projects with their keycaps and a session's pull request, and a conversation in JetBrains Mono on warm paper](docs/screenshot.png)
+
 It is one stylesheet, `instrument.css`, loaded on every page:
 
 - **Colours**: Herdr's `instrument-light` and `instrument-dark` themes mapped onto Pi Roam's design tokens. Light, Dark
